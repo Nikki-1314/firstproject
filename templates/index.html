@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Registration System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+    <div class="container">
+        <h1>Student Registration System</h1>
+
+        <section class="card">
+            <h2>Register Student</h2>
+            <form id="registrationForm">
+                <div class="form-row">
+                    <label for="full_name">Full Name</label>
+                    <input type="text" id="full_name" name="full_name" required />
+                </div>
+
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required />
+                </div>
+
+                <div class="form-row">
+                    <label for="phone">Phone</label>
+                    <input type="text" id="phone" name="phone" required />
+                </div>
+
+                <div class="form-row">
+                    <label for="course">Course</label>
+                    <input type="text" id="course" name="course" required />
+                </div>
+
+                <button type="submit">Register</button>
+            </form>
+            <p id="message"></p>
+        </section>
+
+        <section class="card">
+            <div class="header-row">
+                <h2>Registered Students</h2>
+                <button id="refreshBtn" type="button">Refresh</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Course</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
